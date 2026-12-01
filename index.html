@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#eff8f6" />
+  <title>ನಮ್ಮ ಆರೋಗ್ಯ | Namma Aarogya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+</head>
+<body data-theme="bright">
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar glass">
+    <a class="brand" href="#"><span class="brand-mark">✚</span><span><b>ನಮ್ಮ ಆರೋಗ್ಯ</b><small>NAMMA AAROGYA</small></span></a>
+    <nav><a href="#explore">Explore map</a><a href="#patients">Patient records</a><a href="#about">About</a></nav>
+    <div class="top-actions">
+      <select id="languageSelect" aria-label="Language"><option value="en">English</option><option value="kn">ಕನ್ನಡ</option><option value="both" selected>ಕನ್ನಡ + English</option></select>
+      <select id="themeSelect" aria-label="Theme"><option value="bright">Bright</option><option value="dark">Dark</option><option value="ocean">Ocean</option></select>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> COMMUNITY HEALTH RECORDS · ಸಮುದಾಯ ಆರೋಗ್ಯ ದಾಖಲೆಗಳು</div>
+        <h1>ನಮ್ಮ ಆರೋಗ್ಯ<span class="hero-dot">.</span><br><em>Namma Aarogya</em></h1>
+        <p class="hero-lead">A healthier community begins with a record, a conversation, and care close to home.</p>
+        <p class="hero-kn">ನಮ್ಮ ಊರು, ನಮ್ಮ ಜನ, ನಮ್ಮ ಆರೋಗ್ಯ — ಸ್ಥಳೀಯ ಮಟ್ಟದಲ್ಲಿ ಆರೋಗ್ಯದ ಕಾಳಜಿ.</p>
+        <div class="hero-buttons"><a class="btn btn-primary" href="#explore">Explore India <span>↗</span></a><a class="btn btn-ghost" href="#patients">Open patient records</a></div>
+        <div class="hero-stats"><div><strong id="totalPatients">0</strong><span>Patients recorded</span></div><div><strong id="totalAreas">0</strong><span>Areas with records</span></div><div><strong>01</strong><span>Community-first</span></div></div>
+      </div>
+      <div class="hero-art">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="health-orb"><span class="orb-cross">✚</span><span class="orb-caption">CARE<br>CONNECT<br>COMMUNITY</span></div>
+        <div class="float-card float-top"><span class="mini-icon">♥</span><div><b>Care, made local</b><small>ಮನೆಯ ಹತ್ತಿರ ಆರೋಗ್ಯ ಸೇವೆ</small></div></div>
+        <div class="float-card float-bottom"><span class="mini-icon green">⌖</span><div><b>Every locality matters</b><small>One community at a time</small></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="explore">
+      <div class="section-heading"><div><div class="eyebrow">01 / GEOGRAPHIC DIRECTORY</div><h2>Explore by location<span>.</span></h2><p>Start with India, then move into a state, district and locality.</p></div><div class="crumb" id="breadcrumb">India <span>›</span> Select a state</div></div>
+      <div class="explore-grid">
+        <div class="map-card glass">
+          <div class="map-head"><div><b>Community map</b><small id="mapSubtitle">India · State boundaries and nearby places</small></div><span class="live-tag"><i></i> MAP VIEW</span></div>
+          <div id="map"></div>
+          <div class="map-foot"><span>＋ / − to zoom</span><span>Map data © OpenStreetMap contributors</span></div>
+        </div>
+        <aside class="location-panel glass">
+          <div class="panel-title"><span class="step">A</span><div><b>Choose your area</b><small>ಸ್ಥಳವನ್ನು ಆಯ್ಕೆಮಾಡಿ</small></div></div>
+          <label>State / ಕೇಂದ್ರಾಡಳಿತ ಪ್ರದೇಶ<select id="stateSelect"><option value="">Select state or UT</option></select></label>
+          <label>District / ಜಿಲ್ಲೆ<select id="districtSelect" disabled><option value="">Select district</option></select></label>
+          <label>Locality / ಸ್ಥಳೀಯ ಪ್ರದೇಶ<select id="localitySelect" disabled><option value="">Select locality</option></select></label>
+          <div class="location-summary" id="locationSummary"><span class="summary-pin">⌖</span><div><b>India</b><small>Select a state to begin exploring.</small></div></div>
+          <button class="btn btn-primary full" id="useLocationBtn" disabled>View patient records <span>→</span></button>
+          <p class="tiny-note">Locality names are an editable starter directory. Verify boundaries and spellings before operational use.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section records-section" id="patients">
+      <div class="section-heading"><div><div class="eyebrow">02 / COMMUNITY CARE</div><h2>Patient records<span>.</span></h2><p>Add and review records for the selected locality.</p></div><div class="record-count glass"><strong id="areaPatientCount">0</strong><span>in selected area</span></div></div>
+      <div class="records-layout">
+        <div class="record-main glass">
+          <div class="records-toolbar"><div><b id="recordsAreaTitle">Select a locality first</b><small id="recordsAreaSub">Your patient list will appear here.</small></div><button class="btn btn-primary" id="addPatientBtn" disabled>＋ Add patient</button></div>
+          <div class="search-row"><input id="searchInput" type="search" placeholder="Search by patient name or record ID..." /><span class="search-icon">⌕</span></div>
+          <div id="patientList" class="patient-list"><div class="empty-state"><div class="empty-icon">♡</div><b>Your community records start here</b><p>Choose a locality above, then add a patient profile.</p></div></div>
+        </div>
+        <aside class="insight-card glass"><div class="eyebrow">QUICK OVERVIEW</div><h3>Local health snapshot</h3><p>Simple summaries from the records saved in this browser.</p><div class="insight-metric"><span>Marked as feeling well</span><b id="wellCount">0</b></div><div class="insight-metric"><span>Needs follow-up</span><b id="followCount">0</b></div><div class="insight-metric"><span>Records in this browser</span><b id="allCount">0</b></div><div class="privacy-note"><span>▣</span><div><b>Private to this device</b><small>Records are saved in this browser only. They do not sync to your friend's device.</small></div></div></aside>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about"><div class="about-card glass"><div class="about-symbol">✚</div><div><div class="eyebrow">BUILT FOR COMMUNITY WELLBEING</div><h2>Care starts with knowing.</h2><p>Namma Aarogya is a lightweight community record-keeping prototype. It helps organise patient information by geography and gives a basic, non-diagnostic health summary to support conversations with qualified health professionals.</p></div></div></section>
+  </main>
+  <footer><span>ನಮ್ಮ ಆರೋಗ್ಯ · Namma Aarogya</span><span>Community care, closer to home.</span></footer>
+
+  <div class="modal-backdrop" id="patientModal" aria-hidden="true">
+    <div class="modal glass">
+      <div class="modal-head"><div><div class="eyebrow">NEW COMMUNITY RECORD</div><h2>Add patient</h2></div><button class="icon-btn" id="closeModal" aria-label="Close">×</button></div>
+      <form id="patientForm">
+        <div class="form-grid">
+          <label class="span-two">Full name / ಪೂರ್ಣ ಹೆಸರು<input name="name" required maxlength="80" placeholder="Patient full name"></label>
+          <label>Age<input name="age" type="number" min="0" max="120" required placeholder="Age"></label>
+          <label>Gender<select name="gender" required><option value="">Select</option><option>Female</option><option>Male</option><option>Other</option><option>Prefer not to say</option></select></label>
+          <label>Blood group<select name="blood" required><option value="">Select</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option><option>Unknown</option></select></label>
+          <label>Current status<select name="status"><option value="well">Feeling well / ಆರೋಗ್ಯವಾಗಿದ್ದಾರೆ</option><option value="symptoms">Has symptoms / ಲಕ್ಷಣಗಳಿವೆ</option><option value="followup">Needs follow-up / ಮರುಪರಿಶೀಲನೆ</option></select></label>
+          <label class="span-two">Previous health problems<textarea name="history" rows="2" placeholder="Previous conditions, allergies, surgeries..."></textarea></label>
+          <label class="span-two">Current problem / symptoms<textarea name="current" rows="2" placeholder="What is the patient experiencing now?"></textarea></label>
+          <label>Temperature (°C)<input name="temperature" type="number" step="0.1" min="30" max="45" placeholder="e.g. 36.8"></label>
+          <label>Blood pressure (mmHg)<input name="bp" placeholder="e.g. 120/80"></label>
+          <label>Pulse (bpm)<input name="pulse" type="number" min="20" max="250" placeholder="e.g. 72"></label>
+          <label>SpO₂ (%)<input name="spo2" type="number" min="50" max="100" placeholder="e.g. 98"></label>
+          <label class="span-two">Profile image<input name="photo" type="file" accept="image/*" id="photoInput"><small class="field-hint">Optional. Keep images small; they are stored in this browser.</small></label>
+        </div>
+        <div class="form-location" id="formLocation">⌖ Select a locality before adding a patient.</div>
+        <div class="modal-actions"><button type="button" class="btn btn-ghost" id="cancelModal">Cancel</button><button class="btn btn-primary" type="submit">Save patient record <span>→</span></button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="detailModal" aria-hidden="true"><div class="modal glass detail-modal"><div class="modal-head"><div><div class="eyebrow">PATIENT PROFILE</div><h2 id="detailName">Patient</h2></div><button class="icon-btn" id="closeDetail">×</button></div><div id="detailContent"></div></div></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
