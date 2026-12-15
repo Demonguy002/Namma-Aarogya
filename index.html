@@ -60,8 +60,10 @@
         </div>
         <aside class="location-panel glass">
           <div class="panel-title"><span class="step">A</span><div><b>Choose your area</b><small>ಸ್ಥಳವನ್ನು ಆಯ್ಕೆಮಾಡಿ</small></div></div>
+          <label>State / ಕೇಂದ್ರಾಡಳಿತ ಪ್ರದೇಶ<select id="stateSelect"><option value="">Select state or union territory</option></select></label>
           <label>District / ಜಿಲ್ಲೆ<select id="districtSelect" disabled><option value="">Select district</option></select></label>
-          <label>Locality / ಸ್ಥಳೀಯ ಪ್ರದೇಶ<select id="localitySelect" disabled><option value="">Select locality</option></select></label>
+          <label id="localitySelectLabel">Locality / ಸ್ಥಳೀಯ ಪ್ರದೇಶ<select id="localitySelect" disabled><option value="">Select locality</option></select></label>
+          <label id="localityCustomLabel" hidden>Enter locality / ಪ್ರದೇಶದ ಹೆಸರು<input id="localityCustomInput" type="text" maxlength="100" placeholder="Enter village, town, ward or locality"></label>
           <div class="location-summary" id="locationSummary"><span class="summary-pin">⌖</span><div><b>India</b><small>Select a state to begin exploring.</small></div></div>
           <button class="btn btn-primary full" id="useLocationBtn" disabled>View patient records <span>→</span></button>
           <p class="tiny-note">Locality names are an editable starter directory. Verify boundaries and spellings before operational use.</p>
