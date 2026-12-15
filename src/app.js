@@ -60,7 +60,11 @@ async function loadStatePhotos(){
       const state=queue.shift(), card=document.querySelector(`.state-card[data-state="${CSS.escape(state)}"]`);
       if(!card) continue;
       try{
-        const photo=await findCommonsPhoto(statePlaces[state]||state);
+        // Use the exact full exterior photograph of the completed Ram Mandir for Uttar Pradesh.
+        // The image is hosted on Wikimedia Commons and is released under CC0.
+        const photo = state === "Uttar Pradesh"
+          ? {url:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/RamMandirAyodhya.jpg/720px-RamMandirAyodhya.jpg",title:"RamMandirAyodhya.jpg — completed Ram Mandir, Ayodhya",page:"https://commons.wikimedia.org/wiki/File:RamMandirAyodhya.jpg",credit:"Abdul7812",license:"CC0 / Public Domain"}
+          : await findCommonsPhoto(statePlaces[state]||state);
         if(photo){
           stateImageCache.set(state,photo);
           card.style.setProperty("--state-image",`url("${photo.url}")`);
