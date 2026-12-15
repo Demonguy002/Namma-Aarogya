@@ -1,6 +1,7 @@
 // Namma Aarogya — local-first community patient record prototype.
 const $ = (id) => document.getElementById(id);
 const states = ["Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh","Goa","Gujarat","Haryana","Himachal Pradesh","Jharkhand","Karnataka","Kerala","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal","Andaman and Nicobar Islands","Chandigarh","Dadra and Nagar Haveli and Daman and Diu","Delhi","Jammu and Kashmir","Ladakh","Lakshadweep","Puducherry"];
+const statePlaces = {"Andhra Pradesh": "Tirumala Venkateswara Temple Andhra Pradesh", "Arunachal Pradesh": "Tawang Monastery Arunachal Pradesh", "Assam": "Kamakhya Temple Guwahati Assam", "Bihar": "Mahabodhi Temple Bodh Gaya Bihar", "Chhattisgarh": "Chitrakote Falls Chhattisgarh", "Goa": "Basilica of Bom Jesus Goa", "Gujarat": "Statue of Unity Gujarat", "Haryana": "Brahma Sarovar Kurukshetra Haryana", "Himachal Pradesh": "Hadimba Temple Manali Himachal Pradesh", "Jharkhand": "Hundru Falls Jharkhand", "Karnataka": "Mysore Palace Karnataka", "Kerala": "Alleppey backwaters Kerala", "Madhya Pradesh": "Khajuraho temples Madhya Pradesh", "Maharashtra": "Gateway of India Mumbai Maharashtra", "Manipur": "Loktak Lake Manipur", "Meghalaya": "Living root bridge Meghalaya", "Mizoram": "Aizawl Mizoram landscape", "Nagaland": "Kohima Dzukou Valley Nagaland", "Odisha": "Konark Sun Temple Odisha", "Punjab": "Golden Temple Amritsar Punjab", "Rajasthan": "Hawa Mahal Jaipur Rajasthan", "Sikkim": "Tsomgo Lake Sikkim", "Tamil Nadu": "Meenakshi Amman Temple Madurai Tamil Nadu", "Telangana": "Charminar Hyderabad Telangana", "Tripura": "Ujjayanta Palace Agartala Tripura", "Uttar Pradesh": "Taj Mahal Agra Uttar Pradesh", "Uttarakhand": "Kedarnath Temple Uttarakhand", "West Bengal": "Victoria Memorial Kolkata West Bengal", "Andaman and Nicobar Islands": "Cellular Jail Port Blair Andaman", "Chandigarh": "Capitol Complex Chandigarh", "Dadra and Nagar Haveli and Daman and Diu": "Diu Fort Daman and Diu", "Delhi": "India Gate New Delhi", "Jammu and Kashmir": "Dal Lake Srinagar Kashmir", "Ladakh": "Pangong Lake Ladakh", "Lakshadweep": "Agatti Island Lakshadweep", "Puducherry": "White Town Promenade Puducherry"};
 const karnatakaDistricts = ["Bagalkot","Ballari","Belagavi","Bengaluru Rural","Bengaluru Urban","Bidar","Chamarajanagar","Chikkaballapur","Chikkamagaluru","Chitradurga","Dakshina Kannada","Davanagere","Dharwad","Gadag","Hassan","Haveri","Kalaburagi","Kodagu","Kolar","Koppal","Mandya","Mysuru","Raichur","Ramanagara","Shivamogga","Tumakuru","Udupi","Uttara Kannada","Vijayanagara","Vijayapura","Yadgir"];
 // Starter locality directory around Shivamogga. Confirm exact spelling/boundaries before real deployment.
 const shimogaLocalities = ["Durgigudi","Gandhi Bazaar","Gopi Circle","Jayanagar","Vinoba Nagar","Saraswathipuram","Savalanga Road","Kuvempu Road","B.H. Road","Mission Compound","Tilak Nagar","Kote Road","Gopala Gowda Extension","Vidya Nagar","Sharavathi Nagar","Sominakoppa","Navule","Kallur","Gajanoor","Holehonnur","Ayanur","Harnahalli","Kumsi","Sagara Road","Shankar Mutt Road","Ravindra Nagar","Ashoka Nagar","Shanthinagar","Basavanagudi","R.M.L. Nagar","Siddeshwara Nagar","N.T. Road","J.P. Nagar","Sharavathi Circle","M.K.K. Road","L.R. Nagar","Mandli","Gopala","Suleಬೈಲು","Bommanakatte","Bh Road Extension","Gopala Gowda Layout","Thirthahalli Road","U.R. Extension","Kenchinoppa","Kote Gangur","Malligenahalli","Anupinakatte","Guddekal","Kudligere","S.P.M. Road","Nehru Road","Tank Mohalla","Laxmi Talkies Road","Shivamogga Town"];
@@ -11,11 +12,84 @@ function loadPatients(){try{return JSON.parse(localStorage.getItem("nammaAarogya
 function savePatients(){try{localStorage.setItem("nammaAarogyaPatients",JSON.stringify(patients))}catch(e){alert("Browser storage is full. Try using a smaller profile image or remove old records.");}}
 function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function initMap(){map=L.map("map",{scrollWheelZoom:false}).setView([22.8,79.2],4.6);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap"}).addTo(map);markerLayer=L.layerGroup().addTo(map);setTimeout(()=>map.invalidateSize(),250)}
-function populateStates(){states.forEach(s=>{let o=document.createElement("option");o.value=s;o.textContent=s;$("stateSelect").appendChild(o)})}
+const statePalette = ["#247c91","#b76a3c","#567caa","#8b5d9e","#327d69","#ad7b2d","#476c9d","#9b5261","#4d8c83","#6b70a9"];
+const stateImageCache = new Map();
+function stateSlug(name){return name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,"")}
+function populateStates(){
+  const grid=$("stateGrid");
+  states.forEach((s,i)=>{
+    const card=document.createElement("button");
+    card.type="button"; card.className="state-card"; card.dataset.state=s;
+    card.style.setProperty("--state-color",statePalette[i%statePalette.length]); card.style.setProperty("--card-index",i);
+    card.innerHTML=`<span class="state-card-photo"></span><span class="state-card-shade"></span><span class="state-card-place">${esc(statePlaces[s]||s)}</span><span class="state-card-name">${esc(s)}</span><span class="state-card-arrow">↗</span><span class="state-card-loading"><i></i></span>`;
+    card.addEventListener("click",()=>selectState(s));
+    grid.appendChild(card);
+  });
+  loadStatePhotos();
+}
+async function findCommonsPhoto(query){
+  // Use a known, verified Wikimedia Commons photograph for Puducherry.
+  // Exact-title lookup avoids the generic image search occasionally returning no result.
+  if(query.toLowerCase().includes("puducherry")){
+    const exact=new URLSearchParams({action:"query",titles:"File:Pondicherry, Promenade Beach, Rock Beach, India.jpg",prop:"imageinfo",iiprop:"url|extmetadata",iiurlwidth:"720",iiextmetadatafilter:"Artist|LicenseShortName",format:"json",origin:"*"});
+    const exactResponse=await fetch("https://commons.wikimedia.org/w/api.php?"+exact.toString());
+    if(exactResponse.ok){
+      const exactData=await exactResponse.json();
+      const exactPage=Object.values(exactData.query?.pages||{})[0];
+      const info=exactPage?.imageinfo?.[0];
+      if(info?.thumburl){
+        const meta=info.extmetadata||{};
+        return {url:info.thumburl,title:exactPage.title.replace(/^File:/,"").replace(/_/g," "),page:info.descriptionurl,credit:(meta.Artist?.value||"Vyacheslav Argenberg").replace(/<[^>]*>/g,""),license:meta.LicenseShortName?.value||"CC BY 4.0"};
+      }
+    }
+  }
+  const params=new URLSearchParams({action:"query",generator:"search",gsrsearch:query+" filetype:bitmap",gsrnamespace:"6",gsrlimit:"8",prop:"imageinfo",iiprop:"url|extmetadata",iiurlwidth:"720",iiextmetadatafilter:"Artist|LicenseShortName",format:"json",origin:"*"});
+  const response=await fetch("https://commons.wikimedia.org/w/api.php?"+params.toString());
+  if(!response.ok) throw new Error("Image search unavailable");
+  const data=await response.json();
+  const pages=Object.values(data.query?.pages||{});
+  const chosen=pages.find(p=>p.imageinfo?.[0]?.thumburl && !/logo|icon|map|flag/i.test(p.title))||pages.find(p=>p.imageinfo?.[0]?.thumburl);
+  if(!chosen) return null;
+  const info=chosen.imageinfo[0], meta=info.extmetadata||{};
+  return {url:info.thumburl,title:chosen.title.replace(/^File:/,"").replace(/_/g," "),page:info.descriptionurl,credit:(meta.Artist?.value||"Wikimedia Commons").replace(/<[^>]*>/g,""),license:meta.LicenseShortName?.value||"Commons"};
+}
+async function loadStatePhotos(){
+  const queue=[...states];
+  const workers=Array.from({length:4},async()=>{
+    while(queue.length){
+      const state=queue.shift(), card=document.querySelector(`.state-card[data-state="${CSS.escape(state)}"]`);
+      if(!card) continue;
+      try{
+        const photo=await findCommonsPhoto(statePlaces[state]||state);
+        if(photo){
+          stateImageCache.set(state,photo);
+          card.style.setProperty("--state-image",`url("${photo.url}")`);
+          card.classList.add("has-photo");
+          card.querySelector(".state-card-loading")?.remove();
+          card.title=`${photo.title} · ${photo.credit} · ${photo.license}`;
+        }else card.classList.add("photo-fallback");
+      }catch(e){card.classList.add("photo-fallback");card.querySelector(".state-card-loading")?.remove()}
+    }
+  });
+  await Promise.all(workers);
+  $("stateImageCredit").textContent="Photographs: Wikimedia Commons. Hover over a card to view available image credit and licence details. Internet connection is required for place photos.";
+}
+function selectState(state){
+  selected={state,district:"",locality:""};
+  document.querySelectorAll(".state-card").forEach(card=>card.classList.toggle("active",card.dataset.state===state));
+  resetSelect($("districtSelect"),"Select district");resetSelect($("localitySelect"),"Select locality");
+  $("districtSelect").disabled=!state;$("localitySelect").disabled=true;$("useLocationBtn").disabled=true;
+  if(state==="Karnataka"){karnatakaDistricts.forEach(d=>{let o=document.createElement("option");o.value=d;o.textContent=d;$("districtSelect").appendChild(o)})}
+  else if(state){let o=document.createElement("option");o.value="";o.textContent="District directory coming soon";$("districtSelect").appendChild(o)}
+  map.setView(stateCenter(state),state==="Karnataka"?6.3:5);markerLayer.clearLayers();
+  $("mapSubtitle").textContent=state+" · Select a district to continue";
+  $("locationSummary").innerHTML=`<span class="summary-pin">⌖</span><div><b>${esc(state||"India")}</b><small>${state==="Karnataka"?"Choose a district, then a locality.":"Detailed district directory is currently configured for Karnataka."}</small></div>`;
+  updateCrumb();renderPatients();
+  $("districtSelect").scrollIntoView({behavior:"smooth",block:"center"});
+}
 function updateCrumb(){let parts=["India"];if(selected.state)parts.push(selected.state);if(selected.district)parts.push(selected.district);if(selected.locality)parts.push(selected.locality);$("breadcrumb").innerHTML=parts.map(esc).join(' <span>›</span> ')}
 function resetSelect(el,placeholder){el.innerHTML=`<option value="">${placeholder}</option>`}
 function stateCenter(s){if(s==="Karnataka")return [15.1,76.1];return [22.8,79.2]}
-$("stateSelect").addEventListener("change",e=>{selected={state:e.target.value,district:"",locality:""};resetSelect($("districtSelect"),"Select district");resetSelect($("localitySelect"),"Select locality");$("districtSelect").disabled=!selected.state;$("localitySelect").disabled=true;$("useLocationBtn").disabled=true;if(selected.state==="Karnataka"){karnatakaDistricts.forEach(d=>{let o=document.createElement("option");o.value=d;o.textContent=d;$("districtSelect").appendChild(o)})}else if(selected.state){["District directory coming soon"].forEach(d=>{let o=document.createElement("option");o.value="";o.textContent=d;$("districtSelect").appendChild(o)})}map.setView(stateCenter(selected.state),selected.state==="Karnataka"?6.3:5);markerLayer.clearLayers();$("mapSubtitle").textContent=selected.state+" · Select a district to continue";$("locationSummary").innerHTML=`<span class="summary-pin">⌖</span><div><b>${esc(selected.state||"India")}</b><small>${selected.state==="Karnataka"?"Choose a district, then a locality.":"Detailed district directory is currently configured for Karnataka."}</small></div>`;updateCrumb();renderPatients()});
 $("districtSelect").addEventListener("change",e=>{selected.district=e.target.value;selected.locality="";resetSelect($("localitySelect"),"Select locality");$("localitySelect").disabled=!selected.district;$("useLocationBtn").disabled=true;if(selected.state==="Karnataka"&&selected.district==="Shivamogga"){shimogaLocalities.forEach(l=>{let o=document.createElement("option");o.value=l;o.textContent=l;$("localitySelect").appendChild(o)})}else if(selected.district){let o=document.createElement("option");o.textContent="Locality directory coming soon";o.value="";$("localitySelect").appendChild(o)}let c=districtCoords[selected.district]||[15.1,76.1];map.setView(c,selected.district==="Shivamogga"?12:9);markerLayer.clearLayers();$("mapSubtitle").textContent=selected.district+" district · Karnataka";$("locationSummary").innerHTML=`<span class="summary-pin">⌖</span><div><b>${esc(selected.district)}</b><small>${selected.district==="Shivamogga"?"Select one of the listed localities.":"District selected. More locality data can be added."}</small></div>`;updateCrumb();renderPatients()});
 $("localitySelect").addEventListener("change",e=>{selected.locality=e.target.value;$("useLocationBtn").disabled=!selected.locality;let c=localCoords[shimogaLocalities.indexOf(selected.locality)%localCoords.length]||[13.9299,75.5681];map.setView(c,14);markerLayer.clearLayers();L.marker(c).addTo(markerLayer).bindPopup(`<b>${esc(selected.locality)}</b><br>Community area`).openPopup();$("mapSubtitle").textContent=selected.locality+" · Shivamogga";$("locationSummary").innerHTML=`<span class="summary-pin">⌖</span><div><b>${esc(selected.locality)}</b><small>Shivamogga, Karnataka · Ready for patient records</small></div>`;updateCrumb();renderPatients()});
 $("useLocationBtn").addEventListener("click",()=>{$("patients").scrollIntoView({behavior:"smooth"});renderPatients()});
