@@ -106,5 +106,65 @@ function detail(k,v){return `<div class="detail-item"><small>${esc(k)}</small><b
 $("closeDetail").addEventListener("click",()=>$("detailModal").classList.remove("open"));
 ["patientModal","detailModal"].forEach(id=>$(id).addEventListener("click",e=>{if(e.target.id===id)$(id).classList.remove("open")}));
 $("themeSelect").addEventListener("change",e=>{document.body.dataset.theme=e.target.value;setTimeout(()=>map.invalidateSize(),100)});
-$("languageSelect").addEventListener("change",e=>{document.documentElement.lang=e.target.value==="kn"?"kn":"en";document.body.classList.toggle("kannada-mode",e.target.value==="kn");alert(e.target.value==="kn"?"Kannada labels are being expanded in this prototype.":"English and bilingual labels are available. The patient fields currently support both languages.");});
-initMap();populateStates();renderPatients();
+$("languageSelect").addEventListener("change",e=>applyLanguage(e.target.value));
+// Complete three-mode interface language switcher (English / Kannada / Both).
+const translations = {
+  "Explore map":"ನಕ್ಷೆಯನ್ನು ಅನ್ವೇಷಿಸಿ","Patient records":"ರೋಗಿಗಳ ದಾಖಲೆಗಳು","About":"ನಮ್ಮ ಬಗ್ಗೆ",
+  "Explore India":"ಭಾರತವನ್ನು ಅನ್ವೇಷಿಸಿ","Open patient records":"ರೋಗಿಗಳ ದಾಖಲೆಗಳನ್ನು ತೆರೆಯಿರಿ",
+  "Patients recorded":"ದಾಖಲಾದ ರೋಗಿಗಳು","Areas with records":"ದಾಖಲೆಗಳಿರುವ ಪ್ರದೇಶಗಳು","Community-first":"ಸಮುದಾಯಕ್ಕೆ ಆದ್ಯತೆ",
+  "Explore by location.":"ಸ್ಥಳದ ಆಧಾರದ ಮೇಲೆ ಅನ್ವೇಷಿಸಿ.","Start with India, then move into a state, district and locality.":"ಭಾರತದಿಂದ ಪ್ರಾರಂಭಿಸಿ, ನಂತರ ರಾಜ್ಯ, ಜಿಲ್ಲೆ ಮತ್ತು ಸ್ಥಳೀಯ ಪ್ರದೇಶವನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
+  "Explore States & Union Territories":"ರಾಜ್ಯಗಳು ಮತ್ತು ಕೇಂದ್ರಾಡಳಿತ ಪ್ರದೇಶಗಳನ್ನು ಅನ್ವೇಷಿಸಿ","DISCOVER THE INCREDIBLE INDIA":"ಅದ್ಭುತ ಭಾರತವನ್ನು ಅನ್ವೇಷಿಸಿ",
+  "Community map":"ಸಮುದಾಯದ ನಕ್ಷೆ","Choose your area":"ನಿಮ್ಮ ಪ್ರದೇಶವನ್ನು ಆಯ್ಕೆಮಾಡಿ","District / ಜಿಲ್ಲೆ":"ಜಿಲ್ಲೆ","Locality / ಸ್ಥಳೀಯ ಪ್ರದೇಶ":"ಸ್ಥಳೀಯ ಪ್ರದೇಶ",
+  "Select district":"ಜಿಲ್ಲೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ","Select locality":"ಸ್ಥಳೀಯ ಪ್ರದೇಶವನ್ನು ಆಯ್ಕೆಮಾಡಿ","View patient records":"ರೋಗಿಗಳ ದಾಖಲೆಗಳನ್ನು ವೀಕ್ಷಿಸಿ",
+  "Patient records.":"ರೋಗಿಗಳ ದಾಖಲೆಗಳು.","Add and review records for the selected locality.":"ಆಯ್ಕೆಮಾಡಿದ ಪ್ರದೇಶದ ದಾಖಲೆಗಳನ್ನು ಸೇರಿಸಿ ಮತ್ತು ಪರಿಶೀಲಿಸಿ.",
+  "in selected area":"ಆಯ್ಕೆಮಾಡಿದ ಪ್ರದೇಶದಲ್ಲಿ","Select a locality first":"ಮೊದಲು ಸ್ಥಳೀಯ ಪ್ರದೇಶವನ್ನು ಆಯ್ಕೆಮಾಡಿ","Your patient list will appear here.":"ನಿಮ್ಮ ರೋಗಿಗಳ ಪಟ್ಟಿ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ.",
+  "Add patient":"ರೋಗಿಯನ್ನು ಸೇರಿಸಿ","Search by patient name or record ID...":"ರೋಗಿಯ ಹೆಸರು ಅಥವಾ ದಾಖಲೆ ID ಮೂಲಕ ಹುಡುಕಿ...",
+  "Your community records start here":"ನಿಮ್ಮ ಸಮುದಾಯದ ದಾಖಲೆಗಳು ಇಲ್ಲಿಂದ ಪ್ರಾರಂಭವಾಗುತ್ತವೆ","Choose a locality above, then add a patient profile.":"ಮೇಲೆ ಸ್ಥಳೀಯ ಪ್ರದೇಶವನ್ನು ಆಯ್ಕೆಮಾಡಿ, ನಂತರ ರೋಗಿಯ ವಿವರಗಳನ್ನು ಸೇರಿಸಿ.",
+  "QUICK OVERVIEW":"ತ್ವರಿತ ಅವಲೋಕನ","Local health snapshot":"ಸ್ಥಳೀಯ ಆರೋಗ್ಯ ಸ್ಥಿತಿಗತಿ","Simple summaries from the records saved in this browser.":"ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಉಳಿಸಿದ ದಾಖಲೆಗಳ ಸರಳ ಸಾರಾಂಶ.",
+  "Marked as feeling well":"ಆರೋಗ್ಯವಾಗಿದ್ದಾರೆ ಎಂದು ಗುರುತಿಸಿದವರು","Needs follow-up":"ಮರುಪರಿಶೀಲನೆ ಅಗತ್ಯವಿರುವವರು","Records in this browser":"ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿರುವ ದಾಖಲೆಗಳು",
+  "Private to this device":"ಈ ಸಾಧನಕ್ಕೆ ಮಾತ್ರ ಖಾಸಗಿ","Records are saved in this browser only. They do not sync to your friend's device.":"ದಾಖಲೆಗಳು ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಮಾತ್ರ ಉಳಿಯುತ್ತವೆ. ನಿಮ್ಮ ಸ್ನೇಹಿತರ ಸಾಧನಕ್ಕೆ ಸಿಂಕ್ ಆಗುವುದಿಲ್ಲ.",
+  "Care starts with knowing.":"ತಿಳುವಳಿಕೆಯಿಂದ ಆರೈಕೆ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ.","BUILT FOR COMMUNITY WELLBEING":"ಸಮುದಾಯದ ಕ್ಷೇಮಕ್ಕಾಗಿ ನಿರ್ಮಿಸಲಾಗಿದೆ",
+  "NEW COMMUNITY RECORD":"ಹೊಸ ಸಮುದಾಯದ ದಾಖಲೆ","Full name / ಪೂರ್ಣ ಹೆಸರು":"ಪೂರ್ಣ ಹೆಸರು","Patient full name":"ರೋಗಿಯ ಪೂರ್ಣ ಹೆಸರು",
+  "Age":"ವಯಸ್ಸು","Gender":"ಲಿಂಗ","Blood group":"ರಕ್ತದ ಗುಂಪು","Current status":"ಪ್ರಸ್ತುತ ಸ್ಥಿತಿ","Previous health problems":"ಹಿಂದಿನ ಆರೋಗ್ಯ ಸಮಸ್ಯೆಗಳು",
+  "Current problem / symptoms":"ಪ್ರಸ್ತುತ ಸಮಸ್ಯೆ / ಲಕ್ಷಣಗಳು","Temperature (°C)":"ತಾಪಮಾನ (°C)","Blood pressure (mmHg)":"ರಕ್ತದೊತ್ತಡ (mmHg)","Pulse (bpm)":"ನಾಡಿಮಿಡಿತ (bpm)","Profile image":"ಪ್ರೊಫೈಲ್ ಚಿತ್ರ",
+  "Female":"ಮಹಿಳೆ","Male":"ಪುರುಷ","Other":"ಇತರೆ","Prefer not to say":"ಹೇಳಲು ಇಷ್ಟವಿಲ್ಲ","Select":"ಆಯ್ಕೆಮಾಡಿ","Unknown":"ಗೊತ್ತಿಲ್ಲ",
+  "Feeling well / ಆರೋಗ್ಯವಾಗಿದ್ದಾರೆ":"ಆರೋಗ್ಯವಾಗಿದ್ದಾರೆ","Has symptoms / ಲಕ್ಷಣಗಳಿವೆ":"ಲಕ್ಷಣಗಳಿವೆ","Needs follow-up / ಮರುಪರಿಶೀಲನೆ":"ಮರುಪರಿಶೀಲನೆ ಅಗತ್ಯವಿದೆ",
+  "No patient records yet":"ಇನ್ನೂ ರೋಗಿಗಳ ದಾಖಲೆಗಳಿಲ್ಲ","Add the first patient in this locality.":"ಈ ಪ್ರದೇಶದ ಮೊದಲ ರೋಗಿಯನ್ನು ಸೇರಿಸಿ.",
+  "Choose a locality to begin":"ಪ್ರಾರಂಭಿಸಲು ಸ್ಥಳೀಯ ಪ್ರದೇಶವನ್ನು ಆಯ್ಕೆಮಾಡಿ","Explore the map and select a community area.":"ನಕ್ಷೆಯನ್ನು ಅನ್ವೇಷಿಸಿ ಮತ್ತು ಸಮುದಾಯದ ಪ್ರದೇಶವನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
+  "Not entered":"ನಮೂದಿಸಿಲ್ಲ","Delete this record":"ಈ ದಾಖಲೆಯನ್ನು ಅಳಿಸಿ","Delete this patient record from this browser?":"ಈ ಬ್ರೌಸರ್‌ನಿಂದ ಈ ರೋಗಿಯ ದಾಖಲೆಯನ್ನು ಅಳಿಸಬೇಕೇ?",
+  "Quick health notes · Not a diagnosis":"ತ್ವರಿತ ಆರೋಗ್ಯ ಟಿಪ್ಪಣಿಗಳು · ಇದು ರೋಗನಿರ್ಣಯವಲ್ಲ","Current symptoms":"ಪ್ರಸ್ತುತ ಲಕ್ಷಣಗಳು","Previous problems":"ಹಿಂದಿನ ಸಮಸ್ಯೆಗಳು",
+  "Explore States & Union Territories":"ರಾಜ್ಯಗಳು ಮತ್ತು ಕೇಂದ್ರಾಡಳಿತ ಪ್ರದೇಶಗಳನ್ನು ಅನ್ವೇಷಿಸಿ","Bright":"ಪ್ರಕಾಶಮಾನ","Dark":"ಗಾಢ","Ocean":"ಸಮುದ್ರ",
+  "English":"ಇಂಗ್ಲಿಷ್","ಕನ್ನಡ":"ಕನ್ನಡ","ಕನ್ನಡ + English":"ಕನ್ನಡ + ಇಂಗ್ಲಿಷ್"
+};
+const languageNames = {en:"English",kn:"ಕನ್ನಡ",both:"ಕನ್ನಡ + English"};
+let activeLanguage = localStorage.getItem("nammaAarogyaLanguage") || "both";
+function translateText(value, mode){
+  let out=value;
+  if(mode==="en"){
+    out=out.replace(/\s*\/\s*[ಅ-೯][ಅ-೯\s,.-]*/g,"").replace(/[ಅ-೯]+(?:[ಅ-೯\s,.-]*[ಅ-೯]+)?/g,"").replace(/\s{2,}/g," ").replace(/^\s*[·|–-]\s*|\s*[·|–-]\s*$/g,"").trim();
+    return out || value;
+  }
+  for(const [en,kn] of Object.entries(translations)){
+    if(out===en) return mode==="kn"?kn:`${en} / ${kn}`;
+  }
+  if(mode==="kn"){
+    for(const [en,kn] of Object.entries(translations)) out=out.replaceAll(en,kn);
+    return out;
+  }
+  return out;
+}
+function applyLanguage(mode=activeLanguage){
+  activeLanguage=mode; localStorage.setItem("nammaAarogyaLanguage",mode);
+  document.documentElement.lang=mode==="kn"?"kn":"en";
+  document.body.dataset.language=mode;
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(node=>{if(!node.parentElement?.closest("script,style")){const original=node.__naOriginal??node.nodeValue;node.__naOriginal=original;node.nodeValue=translateText(original,mode)}});
+  document.querySelectorAll("input[placeholder],textarea[placeholder]").forEach(el=>{el.dataset.naPlaceholder??=el.placeholder;el.placeholder=translateText(el.dataset.naPlaceholder,mode)});
+  document.querySelectorAll("[aria-label]").forEach(el=>{el.dataset.naAria??=el.getAttribute("aria-label");el.setAttribute("aria-label",translateText(el.dataset.naAria,mode))});
+  const selector=$("languageSelect"); if(selector) selector.value=mode;
+}
+const languageObserver=new MutationObserver(()=>{if(!document.body.dataset.languageApplying){document.body.dataset.languageApplying="1";queueMicrotask(()=>{applyLanguage(activeLanguage);delete document.body.dataset.languageApplying})}});
+languageObserver.observe(document.body,{childList:true,subtree:true});
+
+initMap();populateStates();renderPatients();applyLanguage(activeLanguage);
