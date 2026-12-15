@@ -1,32 +1,41 @@
-# Namma Aarogya — ನಮ್ಮ ಆರೋಗ್ಯ (Vite)
+# Namma Aarogya — Community Health Portal
 
-## Run
+A responsive, guided community health-record prototype built with Vite, vanilla JavaScript, CSS, and Leaflet.
+
+## Run locally
+
 ```bash
 npm install
 npm run dev
 ```
-Open the local URL printed by Vite (usually http://localhost:5173).
 
-## Production build
-```bash
-npm run build
-npm run preview
-```
+Create a production build with `npm run build`.
 
-## Deploy to Vercel
-Import this GitHub repository into Vercel. Vercel detects Vite automatically:
-- Build command: `npm run build`
-- Output directory: `dist`
+## Guided workflow
 
-## Included
-- Animated glassmorphism UI with Bright, Dark and Ocean themes
-- English / Kannada + English language selector
-- Interactive Leaflet / OpenStreetMap map
-- State / Union Territory dropdown covering all 28 states and 8 Union Territories, alongside clickable state cards
-- District dropdown populated for every state/UT from the Open Admin Data India administrative divisions API (CC BY 4.0), with a 30-day local cache
-- Shivamogga locality dropdown; for other districts, enter a village, town, ward or locality manually
-- Patient records, optional profile photo, vital signs and simple rule-based health notes
-- Browser localStorage persistence
+1. Welcome / introduction
+2. Select one of India's 28 states or 8 Union Territories
+3. Select a district, then choose a suggested town / village / locality
+4. If the required place is not listed, type it manually
+5. Open the selected locality's patient records and add a patient
 
-## Important
-This is a frontend prototype. Records are stored only in the same browser profile on the same device; there is no account, cloud sync, encryption or backup. Do not use real patient data until suitable consent, authentication, access control, encryption, backup and privacy/legal review are implemented. Health notes are not diagnosis or treatment advice. District directory is fetched from Open Admin Data and requires an internet connection on first load; the last successful directory is cached in the browser. Shivamogga locality names/coordinates are starter data and should be verified before operational use.
+The workflow and patient-record features are preserved. The interface uses a navy, royal-blue, purple, aqua and white civic-service palette inspired by the supplied reference template. The original Namma Aarogya logo includes a stylised N and a medical plus sign.
+
+## Location suggestions
+
+- District lists are loaded from the Open Admin Data district directory and cached in the browser after a successful load. Karnataka's 31-district list is bundled as a fallback.
+- Town / village suggestions are bundled locally for many districts across the states and Union Territories. They appear immediately without waiting for a village API.
+- These are curated starter suggestions, not a complete or authoritative village register. Districts without bundled suggestions still allow manual entry. Names, spellings and district boundaries should be verified before operational use.
+- For official administrative records, verify against the Government of India's Local Government Directory (LGD): https://lgdirectory.gov.in/ and the Open Government Data LGD catalogue: https://data.gov.in/catalog/local-government-directory-lgd.
+
+## Patient data and privacy
+
+Patient records are stored in browser local storage on the current device. This is a prototype only. Do not use it for real sensitive patient data until secure authentication, role-based access, encryption, consent handling, secure server-side storage, backups, audit logging and applicable legal review are implemented. The app's summaries are not medical diagnoses.
+
+## Main project files
+
+- `index.html` — application shell
+- `src/app.js` — location selection, patient records, translations and workflow
+- `src/styles.css` — responsive civic-portal styling
+- `public/namma-aarogya-logo.svg` — original Namma Aarogya logo
+- `public/ram-mandir-ayodhya.webp` — supplied Ayodhya Ram Mandir image

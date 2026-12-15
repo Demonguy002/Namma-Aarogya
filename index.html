@@ -14,7 +14,7 @@
 <body data-theme="bright">
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <header class="topbar glass">
-    <a class="brand" href="#"><span class="brand-mark">✚</span><span><b>ನಮ್ಮ ಆರೋಗ್ಯ</b><small>NAMMA AAROGYA</small></span></a>
+    <a class="brand" href="#"><img class="brand-logo" src="/namma-aarogya-logo.svg" alt="Namma Aarogya logo"><span><b>ನಮ್ಮ ಆರೋಗ್ಯ</b><small>NAMMA AAROGYA</small></span></a>
     <nav><a href="#explore">Explore map</a><a href="#patients">Patient records</a><a href="#about">About</a></nav>
     <div class="top-actions">
       <select id="languageSelect" aria-label="Language"><option value="en">English</option><option value="kn">ಕನ್ನಡ</option><option value="both" selected>ಕನ್ನಡ + English</option></select>
@@ -34,7 +34,7 @@
       </div>
       <div class="hero-art">
         <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
-        <div class="health-orb"><span class="orb-cross">✚</span><span class="orb-caption">CARE<br>CONNECT<br>COMMUNITY</span></div>
+        <div class="health-orb"><img class="orb-logo" src="/namma-aarogya-logo.svg" alt=""><span class="orb-caption">CARE<br>CONNECT<br>COMMUNITY</span></div>
         <div class="float-card float-top"><span class="mini-icon">♥</span><div><b>Care, made local</b><small>ಮನೆಯ ಹತ್ತಿರ ಆರೋಗ್ಯ ಸೇವೆ</small></div></div>
         <div class="float-card float-bottom"><span class="mini-icon green">⌖</span><div><b>Every locality matters</b><small>One community at a time</small></div></div>
       </div>
@@ -62,11 +62,11 @@
           <div class="panel-title"><span class="step">A</span><div><b>Choose your area</b><small>ಸ್ಥಳವನ್ನು ಆಯ್ಕೆಮಾಡಿ</small></div></div>
           <label>State / ಕೇಂದ್ರಾಡಳಿತ ಪ್ರದೇಶ<select id="stateSelect"><option value="">Select state or union territory</option></select></label>
           <label>District / ಜಿಲ್ಲೆ<select id="districtSelect" disabled><option value="">Select district</option></select></label>
-          <label id="localitySelectLabel">Locality / ಸ್ಥಳೀಯ ಪ್ರದೇಶ<select id="localitySelect" disabled><option value="">Select locality</option></select></label>
-          <label id="localityCustomLabel" hidden>Enter locality / ಪ್ರದೇಶದ ಹೆಸರು<input id="localityCustomInput" type="text" maxlength="100" placeholder="Enter village, town, ward or locality"></label>
+          <label id="localitySelectLabel">Locality / ಸ್ಥಳೀಯ ಪ್ರದೇಶ<select id="localitySelect" disabled><option value="">Select village / town / locality</option></select></label>
+          <label id="localityCustomLabel" hidden>Village not listed? Enter it here / ಗ್ರಾಮ ಪಟ್ಟಿಯಲ್ಲಿ ಇಲ್ಲವೇ?<input id="localityCustomInput" type="text" maxlength="100" placeholder="Type village, town, ward or locality"></label>
           <div class="location-summary" id="locationSummary"><span class="summary-pin">⌖</span><div><b>India</b><small>Select a state to begin exploring.</small></div></div>
           <button class="btn btn-primary full" id="useLocationBtn" disabled>View patient records <span>→</span></button>
-          <p class="tiny-note">Locality names are an editable starter directory. Verify boundaries and spellings before operational use.</p>
+          <p class="tiny-note">District-specific town / village suggestions are bundled for quick selection. The list is a starter directory, not an exhaustive official village register. If a place is missing, type it manually.</p>
         </aside>
       </div>
     </section>
@@ -83,7 +83,7 @@
       </div>
     </section>
 
-    <section class="section about-section" id="about"><div class="about-card glass"><div class="about-symbol">✚</div><div><div class="eyebrow">BUILT FOR COMMUNITY WELLBEING</div><h2>Care starts with knowing.</h2><p>Namma Aarogya is a lightweight community record-keeping prototype. It helps organise patient information by geography and gives a basic, non-diagnostic health summary to support conversations with qualified health professionals.</p></div></div></section>
+    <section class="section about-section" id="about"><div class="about-card glass"><div class="about-symbol"><img src="/namma-aarogya-logo.svg" alt=""></div><div><div class="eyebrow">BUILT FOR COMMUNITY WELLBEING</div><h2>Care starts with knowing.</h2><p>Namma Aarogya is a lightweight community record-keeping prototype. It helps organise patient information by geography and gives a basic, non-diagnostic health summary to support conversations with qualified health professionals.</p></div></div></section>
   </main>
   <footer><span>ನಮ್ಮ ಆರೋಗ್ಯ · Namma Aarogya</span><span>Community care, closer to home.</span></footer>
 

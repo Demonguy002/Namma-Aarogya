@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Namma Aarogya</title>
+  <desc id="desc">Original Namma Aarogya emblem with a stylised N and medical plus sign.</desc>
+  <defs>
+    <linearGradient id="bg" x1="12" y1="10" x2="116" y2="118" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#173c68"/><stop offset=".58" stop-color="#5142b7"/><stop offset="1" stop-color="#22b7c4"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="28" y1="20" x2="96" y2="106" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity=".96"/><stop offset="1" stop-color="#dffbff" stop-opacity=".86"/>
+    </linearGradient>
+  </defs>
+  <rect x="7" y="7" width="114" height="114" rx="29" fill="url(#bg)"/>
+  <path d="M30 91V38l34 39 34-39v53" fill="none" stroke="url(#shine)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="96" cy="31" r="20" fill="#fff" stroke="#d8f5fa" stroke-width="2"/>
+  <path d="M96 20v22M85 31h22" stroke="#5142b7" stroke-width="6" stroke-linecap="round"/>
+  <path d="M23 104c12 8 26 12 41 12s29-4 41-12" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/>
+</svg>

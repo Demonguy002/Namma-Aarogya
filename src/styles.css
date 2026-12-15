@@ -32,3 +32,93 @@ body[data-theme="ocean"] .state-directory-head h3{color:#efffff}
 @media(max-width:1050px){.state-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.state-card{min-height:145px}}
 @media(max-width:700px){.state-directory{padding:16px;border-radius:21px}.state-directory-head{align-items:flex-start;flex-direction:column;gap:12px}.state-directory-meta{font-size:8px}.state-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.state-card{min-height:135px;border-radius:14px;padding:12px}.state-image-credit{text-align:left;line-height:1.5}}
 @media(prefers-reduced-motion:reduce){.state-card,.state-card-photo,.state-card-arrow{animation:none!important;transition:none!important}}
+
+/* Guided, page-by-page interface inspired by clean Indian citizen-service portals. */
+:root{--portal-navy:#15365d;--portal-blue:#24568a;--portal-purple:#5545b7;--portal-line:#dce5ef}
+body{background:linear-gradient(180deg,#f5f8fc 0%,#edf3f8 100%)}
+.topbar{border-radius:12px;background:rgba(255,255,255,.94);border:1px solid #e1e8f0;box-shadow:0 8px 28px rgba(24,54,86,.08)}
+.brand-mark{background:linear-gradient(135deg,#1b7d83,#42a99b)!important;border-radius:14px!important;font-size:23px!important}
+.orb-cross{font-size:76px!important;color:#fff!important;text-shadow:0 6px 22px rgba(0,0,0,.12)}
+.about-symbol{background:linear-gradient(135deg,#247c91,#58b5a1)!important}
+.workflow-progress{max-width:1160px;margin:30px auto 25px;padding:16px 24px;border-radius:16px;background:#fff;border:1px solid var(--portal-line);box-shadow:0 8px 26px rgba(20,49,82,.06)}
+.workflow-steps{display:flex;align-items:center;justify-content:center;gap:14px}.workflow-step{display:flex;align-items:center;gap:9px;color:#8996a7;font-size:12px;white-space:nowrap}.workflow-step i{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:#edf1f6;color:#77869a;font-style:normal;font-weight:800;font-size:10px}.workflow-step.active{color:var(--portal-navy)}.workflow-step.active i,.workflow-step.complete i{background:var(--portal-purple);color:#fff}.workflow-step.complete{color:#3b7b6d}.workflow-line{height:1px;width:min(9vw,90px);background:#dbe3ed}
+.workflow-page{display:none;max-width:1160px;margin:0 auto 54px;min-height:55vh}.workflow-page.active{display:block;animation:pageIn .35s ease both}.workflow-page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:0 0 24px;padding:25px 28px;border-radius:18px;background:linear-gradient(115deg,#15365d,#24568a);color:#fff;box-shadow:0 14px 35px rgba(21,54,93,.15)}.workflow-page-head .eyebrow{color:#bcd6f3}.workflow-page-head h2{font-size:clamp(25px,3vw,36px);letter-spacing:-1px;margin:8px 0}.workflow-page-head p{margin:0;color:#e0eaf5;font-size:13px}.workflow-page-tag{padding:9px 13px;border:1px solid #ffffff50;border-radius:30px;font-size:9px;letter-spacing:1px;white-space:nowrap}.workflow-content{min-width:0}.workflow-start{margin:24px 0 0;padding:15px 23px;font-size:13px}.workflow-actions{display:flex;justify-content:space-between;gap:12px;margin:23px 0 0}.workflow-actions .btn{min-width:130px}
+#pageWelcome .hero{margin:0;padding:clamp(24px,4vw,48px);border:1px solid #dce7f0;border-radius:22px;background:linear-gradient(130deg,#fff 0%,#eef7fa 100%);box-shadow:0 14px 38px rgba(24,54,86,.07)}
+#pageWelcome .hero h1{color:#17385e}#pageWelcome .hero h1 em{color:#278b89}#pageWelcome .hero-lead{color:#536579}#pageWelcome .hero-kn{color:#348b83}
+#pageWelcome .hero-art{border-radius:22px;background:radial-gradient(circle at 50% 45%,#d8f0ec,#e9effa 65%,transparent 66%)}
+#pageWelcome .health-orb{background:linear-gradient(145deg,#237f88,#2f65a0);box-shadow:0 25px 60px #1d5b7650}
+#pageWelcome .about-section{margin:25px 0 0}#pageWelcome .about-card{background:#fff;border:1px solid var(--portal-line);box-shadow:0 8px 25px rgba(20,49,82,.05)}
+#pageStates .section-heading{margin:0 0 16px}#pageStates .state-directory{margin:0;background:#fff;border:1px solid var(--portal-line);border-radius:18px;box-shadow:0 10px 30px rgba(20,49,82,.06)}
+#pageStates .state-directory-head h3{color:#17385e}#pageStates .state-card{min-height:148px;border-radius:12px;box-shadow:0 5px 14px rgba(18,49,80,.12)}#pageStates .state-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+#pageLocation .explore-grid{grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:20px}#pageLocation .map-card,#pageLocation .location-panel{background:#fff;border:1px solid var(--portal-line);border-radius:17px;box-shadow:0 9px 28px rgba(20,49,82,.06)}#pageLocation .location-panel{order:initial}#pageLocation .panel-title .step{background:#5545b7}
+#pageRecords .records-section{margin:0}#pageRecords .section-heading{margin:0 0 18px}#pageRecords .record-main,#pageRecords .insight-card{background:#fff;border:1px solid var(--portal-line);box-shadow:0 9px 28px rgba(20,49,82,.06)}
+.btn-primary{background:linear-gradient(120deg,#5545b7,#386da8)!important;box-shadow:0 8px 18px rgba(76,75,169,.2)}.btn-ghost{border:1px solid #d5dfeb;background:#fff;color:#244665}
+@keyframes pageIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:850px){.workflow-progress{margin:18px 14px}.workflow-page{width:calc(100% - 28px)}.workflow-page-head{align-items:flex-start;flex-direction:column;padding:22px}.workflow-step b{display:none}.workflow-steps{gap:7px}.workflow-line{width:8vw}.workflow-step{gap:0}.workflow-page-tag{display:none}#pageStates .state-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#pageLocation .explore-grid{grid-template-columns:1fr}}
+
+/* Namma Aarogya civic-service visual identity — navy, purple, aqua and soft service-card colors. */
+:root{--portal-navy:#12345b;--portal-blue:#1c5688;--portal-purple:#5142b7;--portal-aqua:#22b7c4;--portal-line:#d9e3ee;--accent:#5142b7;--accent2:#22b7c4;--ink:#183653;--muted:#64788c;--bg:#f3f6fb;--card:#fff;--shadow:0 9px 28px rgba(18,52,91,.08)}
+body{background:#f3f6fb;color:#183653}
+.ambient{display:none}
+.topbar{width:min(1320px,calc(100% - 40px));height:76px;margin:12px auto 0;border-radius:10px;top:8px;padding:0 24px;background:#fff;border:1px solid #e1e8f0;box-shadow:0 6px 20px rgba(18,52,91,.08)}
+.brand{gap:12px}.brand-logo{width:48px;height:48px;object-fit:contain}.brand b{color:#17385e;font-size:17px}.brand small{color:#526b86;letter-spacing:2.2px}
+.topbar nav a{color:#284969}.topbar nav a:hover{color:#5142b7}.top-actions select{border-radius:7px;border-color:#d7e0eb;background:#fff;color:#244665}
+.workflow-progress{max-width:1320px;border-radius:9px;border-top:5px solid #5142b7;padding:14px 22px}
+.workflow-step.active i,.workflow-step.complete i{background:#5142b7}.workflow-step.complete{color:#1c7f83}
+.workflow-page{max-width:1320px}
+.workflow-page-head{background:linear-gradient(110deg,#15375f 0%,#214e7e 68%,#5142b7 100%);border-radius:10px;padding:24px 28px}
+.workflow-page-head .eyebrow{color:#a9dfe7}.workflow-page-tag{border-radius:6px}
+#pageWelcome .hero{background:linear-gradient(115deg,#fff 0%,#eaf4fb 100%);border-radius:12px;border-color:#d8e4ef}
+#pageWelcome .hero h1{color:#14365d}#pageWelcome .hero h1 em{color:#5142b7}#pageWelcome .hero-lead{color:#536b82}#pageWelcome .hero-kn{color:#287f91}
+#pageWelcome .health-orb{background:linear-gradient(145deg,#5142b7,#237da5 62%,#22b7c4);box-shadow:0 22px 55px rgba(44,75,150,.24)}
+.orb-logo{width:116px;height:116px;object-fit:contain;filter:drop-shadow(0 5px 12px #092c5640)}
+.orb-caption{margin-top:8px;color:#fff}.float-card{border-radius:10px}.mini-icon{border-radius:9px}
+.workflow-start,.btn-primary{background:linear-gradient(110deg,#5142b7,#386da8)!important;color:#fff;box-shadow:0 8px 18px rgba(76,75,169,.2)}
+.btn-ghost{border:1px solid #d5dfeb;background:#fff;color:#244665;border-radius:8px}
+#pageStates .state-directory{border-radius:10px;padding:24px;background:#fff}
+#pageStates .state-directory-head h3{color:#14365d}#pageStates .state-directory-head p{color:#61768b}
+#pageStates .state-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:13px}
+#pageStates .state-card{min-height:116px;border-radius:8px;padding:12px 13px 12px;box-shadow:0 4px 12px rgba(18,49,80,.12)}
+#pageStates .state-card-name{font-size:clamp(11px,.95vw,14px)}#pageStates .state-card-place{display:none}
+#pageStates .state-card-shade{background:linear-gradient(90deg,rgba(10,30,54,.58),rgba(10,30,54,.05) 100%)}
+#pageStates .state-card.active{outline:3px solid #5142b7;outline-offset:2px}
+#pageLocation .explore-grid{grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:18px}
+#pageLocation .map-card,#pageLocation .location-panel,#pageRecords .record-main,#pageRecords .insight-card{border-radius:10px;background:#fff;border:1px solid #dce5ef;box-shadow:0 7px 22px rgba(20,49,82,.06)}
+#pageLocation .location-panel{padding:22px;border-top:5px solid #5142b7}
+#pageLocation .panel-title .step{background:#5142b7;color:white;border-radius:7px}
+.location-panel label{font-size:11px;color:#35516d}
+.location-panel select,.location-panel input,.form-grid input,.form-grid select,.form-grid textarea,.search-row input{border:1px solid #cbd8e6;background:#fff;border-radius:7px;color:#17385e;min-height:42px}
+.location-panel select:focus,.location-panel input:focus,.form-grid input:focus,.form-grid textarea:focus{border-color:#5142b7;box-shadow:0 0 0 3px #5142b71a}
+.location-summary{background:#eaf7fb;border:1px solid #c7e9ef;border-radius:8px}.summary-pin{background:#d6f2f4;color:#176e89;border-radius:7px}
+#pageRecords .records-section{margin:0}#pageRecords .record-main{border-top:5px solid #5142b7}#pageRecords .insight-card{border-top:5px solid #24b8c5}
+#pageRecords .record-count{border-radius:8px;background:#eaf7fb}.record-count strong{color:#5142b7}
+.about-symbol{background:transparent!important;width:70px;height:70px;padding:0;box-shadow:none!important}.about-symbol img{width:70px;height:70px}
+.patient-avatar{background:#e6f2fb;color:#5142b7;border-radius:10px}.status-pill{border-radius:6px}
+.workflow-actions .btn{border-radius:8px}.workflow-page-head h2{font-weight:800}
+footer{background:#15365d;color:#e5eef8;border:0;margin-top:45px;padding:22px max(24px,calc((100% - 1320px)/2))}
+@media(max-width:1050px){#pageStates .state-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:850px){.topbar{width:calc(100% - 24px);padding:0 12px}.workflow-progress{margin:18px 14px}#pageStates .state-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#pageLocation .explore-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.brand-logo{width:40px;height:40px}.brand b{font-size:13px}.top-actions select{max-width:88px}.workflow-page-head{border-radius:8px}#pageStates .state-card{min-height:100px}footer{padding:20px 15px}}
+
+/* Final civic-portal layout polish: clean service-portal header and stronger contrast. */
+.topbar{height:auto;min-height:76px;display:flex;flex-wrap:wrap;align-items:center;padding:12px 20px 10px;gap:10px 18px}
+.topbar .brand{order:1}
+.topbar .top-actions{order:2;margin-left:auto}
+.topbar nav{order:3;flex:0 0 100%;display:flex;justify-content:flex-start;gap:4px;margin:2px 0 0;padding:0 8px;background:linear-gradient(100deg,#15365d,#24568a);border-radius:7px;min-height:42px}
+.topbar nav a{color:#fff!important;padding:12px 16px;border-radius:5px;font-size:11px;font-weight:700;letter-spacing:.1px}
+.topbar nav a:hover,.topbar nav a:focus{background:#5142b7;color:#fff!important}
+.brand-logo{width:50px;height:50px;filter:drop-shadow(0 3px 5px rgba(18,52,91,.13))}
+.workflow-progress{border-top:4px solid #5142b7}
+.workflow-step.active i,.workflow-step.complete i{background:linear-gradient(135deg,#5142b7,#287da9)}
+.workflow-page-head{background:linear-gradient(110deg,#15365d 0%,#24568a 70%,#5142b7 100%)}
+.workflow-page-head .eyebrow{color:#bcebf0}
+.location-panel label{color:#274967}
+.location-panel select,.location-panel input{box-shadow:0 1px 2px rgba(19,54,91,.03)}
+.location-panel select:disabled{background:#f2f5f9;color:#8794a4}
+.workflow-actions .btn{min-height:43px}
+@media(max-width:700px){
+ .topbar{width:calc(100% - 20px);padding:10px 12px;gap:8px}
+ .topbar nav{overflow-x:auto;white-space:nowrap}
+ .topbar nav a{padding:11px 12px;font-size:10px}
+ .brand-logo{width:42px;height:42px}
+}
